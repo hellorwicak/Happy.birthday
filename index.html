@@ -7,22 +7,22 @@
 <title>Florine — Botanical Wrapped</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@500;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--g:#e2b254;--s:#e8c7a3;--w:#f5f1e8;--accent:#f26a92;--glow:rgba(231,69,109,.24);--surface:rgba(24,10,16,.72);--border:rgba(242,106,146,.30);--vignette:rgba(84,14,38,.26);--bar-grad:linear-gradient(90deg,#d1265a,#f7a8c0);--display-font:'Cormorant Garamond',Georgia,serif;--display-style:italic;--display-ls:0em;--quote-font:'Instrument Serif',Georgia,serif;--quote-style:italic;--body-font:'Plus Jakarta Sans',Figtree,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--slide-x:0px;--slide-y:0px}
+  :root{--g:#e2b254;--s:#e8c7a3;--w:#f5f1e8;--accent:#f26a92;--glow:rgba(231,69,109,.24);--surface:rgba(24,10,16,.78);--border:rgba(242,106,146,.32);--vignette:rgba(84,14,38,.26);--bar-grad:linear-gradient(90deg,#d1265a,#f7a8c0);--display-font:'Cormorant Garamond',Georgia,serif;--display-style:italic;--display-ls:0em;--quote-font:'Instrument Serif',Georgia,serif;--quote-style:italic;--body-font:'Plus Jakarta Sans',Figtree,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--slide-x:0px;--slide-y:0px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--w);font-family:var(--body-font);user-select:none}
-  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;opacity:0;visibility:hidden;transition:opacity .9s var(--ease)}
+  html,body{margin:0;height:100dvh;background:#000;overflow:hidden;color:var(--w);font-family:var(--body-font);user-select:none}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100dvh;display:block;cursor:grab;touch-action:none;opacity:0;visibility:hidden;transition:opacity .9s var(--ease)}
   body.active canvas#gl{opacity:1;visibility:visible}
   canvas#gl:active{cursor:grabbing}
   #vignette{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle at 50% 48%,var(--vignette) 0%,transparent 56%),radial-gradient(circle at 50% 50%,transparent 46%,rgba(0,0,0,.78) 100%);transition:opacity .9s var(--ease),background 1.1s var(--ease)}
   body.active #vignette{opacity:1}
-  #story-bars{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;width:min(680px,calc(100vw - 28px));display:grid;grid-template-columns:repeat(7,1fr);gap:6px;opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
+  #story-bars{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20;width:min(680px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(7,1fr);gap:5px;opacity:0;transition:opacity .8s var(--ease);pointer-events:none}
   body.active #story-bars{opacity:1;pointer-events:auto}
-  .seg{height:2px;border-radius:999px;background:rgba(245,241,232,.16);overflow:hidden;cursor:pointer}
+  .seg{height:2px;border-radius:999px;background:rgba(245,241,232,.18);overflow:hidden;cursor:pointer}
   .seg>i{display:block;height:100%;width:0%;background:var(--bar-grad);transition:width .35s var(--ease),background .8s var(--ease)}
   .seg.done>i{width:100%}
   .seg.now>i{width:100%;animation:segSweep var(--dur,16s) linear forwards}
   @keyframes segSweep{from{width:0%}to{width:100%}}
-  #copy{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;padding:clamp(50px,8vh,92px) clamp(20px,5vw,60px) clamp(84px,12.5vh,122px);display:flex;flex-direction:column;justify-content:space-between;transition:opacity .7s var(--ease)}
+  #copy{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;padding:clamp(42px,7vh,88px) clamp(16px,4.5vw,56px) clamp(76px,11vh,118px);display:flex;flex-direction:column;justify-content:space-between;transition:opacity .7s var(--ease)}
   body.active #copy{opacity:1}
   body.letter-mode #copy{opacity:0}
   .card-block{max-width:min(560px,92vw);opacity:0;transform:translate3d(var(--slide-x),var(--slide-y),0);transition:opacity .95s var(--ease),transform 1.15s var(--ease)}
@@ -30,32 +30,45 @@
   .card-block.align-left{align-self:flex-start;text-align:left}
   .card-block.align-right{align-self:flex-end;text-align:right}
   .card-block.align-center{align-self:center;text-align:center}
-  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',var(--body-font);font-size:9.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
-  .title{margin:0;font-family:var(--display-font);font-style:var(--display-style);letter-spacing:var(--display-ls);font-weight:500;font-size:clamp(30px,5.4vw,60px);line-height:.98;color:var(--w);text-shadow:0 10px 36px rgba(0,0,0,.85)}
-  .quote{margin:10px 0 0;font-family:var(--quote-font);font-style:var(--quote-style);font-size:clamp(18px,2.4vw,26px);line-height:1.34;color:rgba(245,241,232,.95);text-shadow:0 4px 24px rgba(0,0,0,.92)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',var(--body-font);font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .title{margin:0;font-family:var(--display-font);font-style:var(--display-style);letter-spacing:var(--display-ls);font-weight:500;font-size:clamp(28px,5.2vw,58px);line-height:1;color:var(--w);text-shadow:0 10px 36px rgba(0,0,0,.85)}
+  .quote{margin:9px 0 0;font-family:var(--quote-font);font-style:var(--quote-style);font-size:clamp(16.5px,2.3vw,25px);line-height:1.34;color:rgba(245,241,232,.95);text-shadow:0 4px 24px rgba(0,0,0,.92)}
   .quote b{font-family:var(--display-font);font-style:italic;color:var(--accent);font-weight:600}
-  .sub-note{margin:8px 0 0;font-size:clamp(11.5px,1.45vw,13.5px);line-height:1.55;color:rgba(245,241,232,.76);text-shadow:0 3px 16px rgba(0,0,0,.92)}
-  .holiday-note{margin-top:11px;font-family:'Space Grotesk',var(--body-font);font-size:10.5px;letter-spacing:.20em;text-transform:uppercase;color:var(--s);opacity:.92}
-  .stat-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:14px;padding:9px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(16px);font-family:'Space Grotesk',var(--body-font);font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,241,232,.72);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px var(--glow)}
-  .stat-pill strong{font-family:var(--display-font);font-style:italic;font-size:clamp(18px,2.5vw,25px);line-height:1.05;color:var(--w);font-weight:500}
-  .stat-pill.hero-time{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;padding:13px 20px;border-radius:16px;background:linear-gradient(160deg,var(--surface),rgba(10,8,16,.88))}
-  .stat-pill.hero-time span{font-size:9px;letter-spacing:.28em;color:var(--accent)}
-  .stat-pill.hero-time strong{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:500;font-size:clamp(12.5px,1.7vw,16.5px);font-variant-numeric:tabular-nums}
-  #letter-overlay{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:clamp(54px,8vh,86px) 18px clamp(60px,9vh,84px);background:radial-gradient(circle at 50% 45%,rgba(28,12,18,.78),rgba(4,2,4,.92) 78%);backdrop-filter:blur(10px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s var(--ease),visibility 0s linear .7s}
+  .sub-note{margin:7px 0 0;font-size:clamp(11px,1.4vw,13.5px);line-height:1.5;color:rgba(245,241,232,.78);text-shadow:0 3px 16px rgba(0,0,0,.92)}
+  .holiday-note{margin-top:10px;font-family:'Space Grotesk',var(--body-font);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--s);opacity:.92}
+  .stat-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:8px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(16px);font-family:'Space Grotesk',var(--body-font);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,241,232,.74);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px var(--glow)}
+  .stat-pill strong{font-family:var(--display-font);font-style:italic;font-size:clamp(16px,2.3vw,24px);line-height:1.05;color:var(--w);font-weight:500}
+  .stat-pill.hero-time{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px;padding:11px 16px;border-radius:16px;background:linear-gradient(160deg,var(--surface),rgba(10,8,16,.9))}
+  .stat-pill.hero-time span{font-size:8.5px;letter-spacing:.26em;color:var(--accent)}
+  .stat-pill.hero-time strong{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:500;font-size:clamp(12px,1.6vw,16px);font-variant-numeric:tabular-nums}
+
+  /* Overlay ucapan responsif HP & desktop */
+  #letter-overlay{position:fixed;inset:0;z-index:22;display:flex;align-items:center;justify-content:center;padding:max(44px,calc(env(safe-area-inset-top) + 34px)) 14px max(62px,calc(env(safe-area-inset-bottom) + 52px));background:radial-gradient(circle at 50% 45%,rgba(28,12,18,.82),rgba(4,2,4,.94) 78%);backdrop-filter:blur(10px);overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s var(--ease),visibility 0s linear .7s}
   body.active.letter-mode #letter-overlay{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s var(--ease),visibility 0s}
-  .letter-frame{position:relative;width:min(960px,96vw);padding:clamp(16px,2.4vw,26px);border-radius:22px;background:#efe9de;box-shadow:0 30px 90px rgba(0,0,0,.85),0 0 42px var(--glow);display:grid;grid-template-columns:minmax(260px,360px) 1fr;align-items:center}
-  .letter-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;margin-right:-28px}
-  .letter-script{margin:0 0 2px 4px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(30px,4vw,44px);line-height:.92;color:#2c161e;text-shadow:0 2px 12px rgba(255,255,255,.7)}
-  .polaroid{margin:0;background:#f4f1ea;padding:0;border-radius:10px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35);transform:rotate(-2deg)}
-.polaroid img{display:block;width:100%;aspect-ratio:3/4.15;max-height:min(440px,58vh);object-fit:contain;background:#f4f1ea}
-  .letter-card{position:relative;z-index:1;padding:clamp(22px,3.2vw,36px) clamp(24px,3.6vw,42px) clamp(24px,3.2vw,34px) clamp(44px,5.5vw,62px);border-radius:26px;background:linear-gradient(155deg,rgba(46,18,28,.96),var(--surface) 58%,rgba(16,8,13,.98));border:1px solid var(--border);box-shadow:0 18px 48px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;max-height:min(520px,74vh);overflow-y:auto}
-  .letter-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .letter-heading{margin:0;font-family:var(--display-font);font-style:italic;font-size:clamp(21px,2.4vw,26px);color:var(--s)}
-  .letter-btn{appearance:none;border:1px solid var(--border);background:#efe9de;color:#26121a;font-family:'Space Grotesk',var(--body-font);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-  .letter-card p{margin:0;font-size:clamp(12.8px,1.45vw,14.5px);line-height:1.72;color:rgba(245,241,232,.92)}
-  .letter-sign{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:19px;color:var(--accent)!important}
-  @media (max-width:780px){.letter-frame{grid-template-columns:1fr;gap:14px;padding:16px}.letter-left{margin-right:0;align-items:center}.polaroid{max-width:300px;width:100%;transform:rotate(-1.2deg)}.letter-card{padding:20px;border-radius:20px;max-height:46vh}}
-  #reopen-letter{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(54px,calc(env(safe-area-inset-bottom) + 42px));z-index:26;appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--w);font-family:'Space Grotesk',var(--body-font);font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;backdrop-filter:blur(12px);transition:opacity .4s var(--ease)}
+  .letter-frame{position:relative;width:min(960px,100%);margin:auto;padding:clamp(12px,2.2vw,24px);border-radius:20px;background:#efe9de;box-shadow:0 24px 80px rgba(0,0,0,.85),0 0 40px var(--glow);display:grid;grid-template-columns:minmax(240px,340px) 1fr;align-items:center}
+  .letter-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;margin-right:-24px}
+  .letter-script{margin:0 0 2px 4px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(26px,3.8vw,42px);line-height:.95;color:#2c161e}
+  .polaroid{margin:0;background:#f4f1ea;padding:0;border-radius:10px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.32);transform:rotate(-1.8deg)}
+  .polaroid img{display:block;width:100%;aspect-ratio:3/4.15;max-height:min(420px,54dvh);object-fit:contain;background:#f4f1ea}
+  .letter-card{position:relative;z-index:1;padding:clamp(18px,3vw,34px) clamp(18px,3.2vw,38px) clamp(20px,3vw,32px) clamp(38px,5vw,56px);border-radius:22px;background:linear-gradient(155deg,rgba(46,18,28,.96),var(--surface) 58%,rgba(16,8,13,.98));border:1px solid var(--border);box-shadow:0 16px 42px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px;max-height:min(520px,70dvh);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .letter-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .letter-heading{margin:0;font-family:var(--display-font);font-style:italic;font-size:clamp(19px,2.3vw,25px);color:var(--s)}
+  .letter-btn{appearance:none;border:1px solid var(--border);background:#efe9de;color:#26121a;font-family:'Space Grotesk',var(--body-font);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 15px;border-radius:999px;cursor:pointer;flex-shrink:0}
+  .letter-card p{margin:0;font-size:clamp(12.5px,1.45vw,14.5px);line-height:1.68;color:rgba(245,241,232,.92)}
+  .letter-sign{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(16px,2vw,19px);color:var(--accent)!important}
+
+  @media (max-width:780px){
+    #letter-overlay{align-items:flex-start;padding:max(42px,calc(env(safe-area-inset-top) + 32px)) 12px max(78px,calc(env(safe-area-inset-bottom) + 66px))}
+    .letter-frame{grid-template-columns:1fr;gap:12px;padding:12px;border-radius:18px}
+    .letter-left{margin-right:0;align-items:center}
+    .letter-script{text-align:center;margin:0}
+    .polaroid{max-width:250px;width:100%;transform:rotate(-1deg)}
+    .polaroid img{max-height:36dvh}
+    .letter-card{padding:16px;border-radius:16px;max-height:none;overflow-y:visible}
+    #chapter-rail{display:none}
+  }
+
+  #reopen-letter{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(54px,calc(env(safe-area-inset-bottom) + 44px));z-index:26;appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--w);font-family:'Space Grotesk',var(--body-font);font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;backdrop-filter:blur(12px);transition:opacity .4s var(--ease)}
   body.active.bouquet-chapter:not(.letter-mode) #reopen-letter{opacity:1;pointer-events:auto}
   #chapter-rail{position:fixed;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%) translateX(18px);z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:7px;opacity:0;pointer-events:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
   body.active #chapter-rail{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
@@ -65,7 +78,7 @@
   .rail-item .rail-tick{width:11px;height:1.5px;background:rgba(245,241,232,.32);transition:width .35s var(--ease),background .35s var(--ease)}
   .rail-item.active{color:var(--w)}
   .rail-item.active .rail-tick{width:24px;background:var(--accent);box-shadow:0 0 12px var(--glow)}
-  #chapter-meta{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(14px);z-index:24;display:inline-flex;align-items:center;gap:11px;padding:6px 15px;border-radius:999px;background:rgba(14,8,12,.62);border:1px solid rgba(245,241,232,.14);backdrop-filter:blur(14px);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.20em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+  #chapter-meta{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(14px);z-index:24;display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(14,8,12,.68);border:1px solid rgba(245,241,232,.16);backdrop-filter:blur(14px);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
   body.active #chapter-meta{opacity:1;transform:translateX(-50%) translateY(0)}
   #chapter-meta .meta-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
   #metaName{font-family:'Space Grotesk',var(--body-font);font-weight:700}
@@ -73,8 +86,8 @@
   #intro.go{opacity:0;visibility:hidden;pointer-events:none}
   .intro-box{width:min(520px,92vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
   .intro-tag{font-family:'Space Grotesk',var(--body-font);font-size:10px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#f7a8c0}
-  .intro-question{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(36px,7vw,60px);line-height:1.05;color:var(--w)}
-  .intro-reply{margin:0;min-height:54px;max-width:440px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(20px,3.2vw,28px);opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity 1.8s var(--ease),transform 1.8s var(--ease),filter 1.8s var(--ease)}
+  .intro-question{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,7vw,58px);line-height:1.05;color:var(--w)}
+  .intro-reply{margin:0;min-height:54px;max-width:440px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(19px,3.2vw,28px);opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity 1.8s var(--ease),transform 1.8s var(--ease),filter 1.8s var(--ease)}
   .intro-reply.show{opacity:1;transform:translateY(0);filter:blur(0)}
   .intro-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .btn-choice{appearance:none;border:1px solid rgba(247,168,192,.38);background:rgba(42,14,25,.72);color:var(--w);font-family:var(--body-font);font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:12px 24px;border-radius:999px;cursor:pointer}
@@ -98,8 +111,8 @@
     <div class="letter-left">
       <div class="letter-script">Happy Birthday</div>
       <figure class="polaroid">
-  <img src="download.png" alt="Florine Cathalina Hosea" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='download_2.jpg';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='download.jpg';}">
-</figure>
+        <img src="download.png" alt="Florine Cathalina Hosea" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='download.jpg';}">
+      </figure>
     </div>
     <div class="letter-card">
       <div class="letter-top">
@@ -108,7 +121,8 @@
       </div>
       <p>Di hari yang luar biasa ini, aku cuma mau bilang terima kasih banyak karena kamu sudah lahir ke dunia dan punya cerita yang begitu berkesan. Terima kasih sudah jadi bagian dari perjalanan waktu yang hangat, melewati hari-hari yang menyenangkan maupun yang menantang.</p>
       <p>Semoga di usiamu yang baru ini, kamu selalu diberikan kesehatan, ketenangan, dan kekuatan untuk mengejar semua impianmu—tanpa harus selalu memendam semuanya sendirian. Ingat ya, apa pun yang terjadi di depan nanti, kamu nggak pernah sendirian; selalu ada ruang dan doa baik yang ikut menemani langkahmu.</p>
-     
+      <p class="letter-sign">Selamat Tahun Baru, Merry Christmas, &amp; Happy Long Weekend. Terus tumbuh, terus hangat.</p>
+    </div>
   </div>
 </section>
 <button id="reopen-letter" type="button">Baca Ucapan</button>
@@ -168,20 +182,22 @@ function buildBouquetScene(){const root=[.02,-2.62,-.22];addStem([-.06,.16,.44],
 
 const MEET_START_MS=Date.parse('2024-12-01T00:00:00+07:00');let meetTimer=null;
 function formatMeetDuration(){const d=Math.max(0,Date.now()-MEET_START_MS),s=Math.floor(d/1000),p=n=>String(n).padStart(2,'0');return`${Math.floor(s/86400)}d · ${p(Math.floor((s%86400)/3600))}h · ${p(Math.floor((s%3600)/60))}m · ${p(s%60)}s`;}
-const AUDIO_START_VOL=.85,AUDIO_OUT_MS=1600;
+
+// Konfigurasi audio (ubah start/end dalam detik kalau mau geser menit lagu)
+const AUDIO_VOL=.82,AUDIO_OUT_MS=1400;
 const LULLABOY='lullaboy - Only in my dreams (1).mp3';
 const LULLABOY_FALLBACKS=['lullaboy - only in my dreams (fan lyric video) (1).mp3','lullaboy - only in my dreams (fan lyric video).mp3'];
 const STRAWBERRY='Strawberry Guy - Mrs Magic (Official Audio) (1).mp3';
 const SUNFLOWER_MP3='Rex Orange County - Sunflower (Official Audio) (mp3cut.net) (1) (1).mp3';
 
 const CHAPTERS=[
-  {key:'lily',pill:'Lily',dur:16000,audio:'late night drive home - Stress Relief (1).mp3',start:0,end:69,fadeOutEnd:true,kicker:'Chapter 01 · Florine',title:'Happy Birthday, Florine (ploo)',quote:'<b>Florine</b> — berakar dari nuansa mekar &amp; cahaya semoga langkahmu selalu tumbuh meski jalannya pelan.',subNote:'Lahir di Tasikmalaya, 29 Desember 2006. Setiap tahun yang lewat selalu punya versi terbaiknya.',statLabel:'Arti Nama',statVal:'Mekar, Cahaya & Harapan',heroTime:false,theme:{accent:'#f26a92',glow:'rgba(231,69,109,.24)',surface:'rgba(26,11,17,.72)',border:'rgba(242,106,146,.30)',vignette:'rgba(84,14,38,.26)',barGrad:'linear-gradient(90deg,#d1265a,#f7a8c0)',font:"'Cormorant Garamond',Georgia,serif",style:'italic',ls:'0em',quoteFont:"'Instrument Serif',Georgia,serif",quoteStyle:'italic'},alignTop:'left',alignBot:'right',slide:[-34,0],cam:{yaw:-.26,pitch:.04,shiftX:.42,shiftY:.14,camW:6.4,spanY:2.15,spanX:1.95},build:buildLilyScene},
-  {key:'rose',pill:'Rose',dur:15000,audio:'grentperez - (Only) About Love.mp3',start:186,end:null,fadeOutEnd:true,kicker:'Chapter 02 · Florine Cathalina Hosea',title:'Kamu Itu Orang nya Gini Pasti',quote:'Kelihatan <b>tenang &amp; jaga jarak</b> di awal, padahal kalau sudah percaya kamu loyal dan peka banget.',subNote:'Saran buat kamu: jangan dipendam sendirian terus ya. Kuat boleh, tapi nggak harus selalu nahan semuanya sendiri.',statVal:'Loyal, Tegas & Diam-Diam Peduli',heroTime:false,theme:{accent:'#ff6b7c',glow:'rgba(214,38,66,.26)',surface:'rgba(30,10,14,.72)',border:'rgba(255,107,124,.32)',vignette:'rgba(96,10,24,.28)',barGrad:'linear-gradient(90deg,#9b1128,#ff9aa6)',font:"'Playfair Display',Georgia,serif",style:'italic',ls:'-.01em',quoteFont:"'Plus Jakarta Sans',sans-serif",quoteStyle:'normal'},alignTop:'right',alignBot:'left',slide:[34,0],cam:{yaw:.28,pitch:.06,shiftX:-.44,shiftY:.16,camW:7.3,spanY:2.65,spanX:2.45},build:buildRoseScene},
-  {key:'spider',pill:'Spider Lily',dur:16000,audio:STRAWBERRY,fallbacks:['Strawberry Guy - Mrs Magic (Official Audio).mp3'],start:.01,end:null,fadeOutEnd:true,kicker:'Chapter 03 · Fun Fact 2006',title:'Echoes of 2006',quote:'Tahun 2006 penuh momen <b>pop culture, musik, &amp; kreativitas</b>—era YouTube mulai ramai, soundtrack ikonik lahir.',subNote:'Fun fact : lahir di penghujung Desember bikin kamu bawa energi penutup tahun—reflektif, tajam, dan susah dilupain.',statLabel:'Born Era',statVal:'29 Dec 2006 · Tasikmalaya',heroTime:false,theme:{accent:'#ff4757',glow:'rgba(255,59,92,.28)',surface:'rgba(22,8,12,.76)',border:'rgba(255,71,87,.34)',vignette:'rgba(110,8,22,.30)',barGrad:'linear-gradient(90deg,#b80d28,#ff944d)',font:"'Bodoni Moda',Georgia,serif",style:'normal',ls:'-.025em',quoteFont:"'Cormorant Garamond',Georgia,serif",quoteStyle:'italic'},alignTop:'left',alignBot:'left',slide:[0,28],cam:{yaw:-.22,pitch:-.04,shiftX:.56,shiftY:.18,camW:7.7,spanY:2.85,spanX:2.65},build:buildSpiderLilyScene},
-  {key:'sunflower',pill:'Sunflower',dur:24000,audio:SUNFLOWER_MP3,fallbacks:['Rex Orange County - Sunflower (Official Audio).mp3'],start:0,end:null,fadeOutEnd:true,kicker:'Chapter 04 · Zodiac · Capricorn',title:'Capricorn Blueprint',quote:'Sebagai <b>Capricorn</b>, kamu pasti ambisius &amp; realistis—tapi sisi lemahnya suka overthinking pas mikirin masa depan.',subNote:'Saran dari zodiakmu: jangan keras kepala soal istirahat.hidup nggak harus selalu sprint yaaa flowyyy.',statLabel:'Zodiac Note',statVal:'Capricorn · Earth Sign',heroTime:false,theme:{accent:'#f0b84b',glow:'rgba(226,178,84,.25)',surface:'rgba(25,18,8,.72)',border:'rgba(240,184,75,.32)',vignette:'rgba(92,58,8,.24)',barGrad:'linear-gradient(90deg,#b8690a,#ffe07d)',font:"'Syne',sans-serif",style:'normal',ls:'.03em',quoteFont:"'Fraunces',Georgia,serif",quoteStyle:'italic'},alignTop:'right',alignBot:'right',slide:[0,-28],cam:{yaw:.24,pitch:.05,shiftX:-.48,shiftY:.14,camW:7.5,spanY:2.75,spanX:2.55},build:buildSunflowerScene},
-  {key:'lavender',pill:'Lavender',dur:17000,audio:LULLABOY,fallbacks:LULLABOY_FALLBACKS,start:109,end:null,fadeOutEnd:true,kicker:'Chapter 05 · Sejak Desember 2024',title:'Waktu Yang Terus Jalan',quote:'Dari awal ketemu di <b>Desember 2024</b> sampai detik ini, waktunya nggak pernah nunggu siapa pun.',subNote:'Angka di bawah ini jalan real-time selamanya selama halaman terbuka.',statLabel:'Elapsed Since Dec 2024',statVal:'LIVE_MEET',heroTime:true,theme:{accent:'#b497ff',glow:'rgba(157,123,255,.24)',surface:'rgba(18,14,30,.74)',border:'rgba(180,151,255,.32)',vignette:'rgba(56,32,108,.28)',barGrad:'linear-gradient(90deg,#5d35b8,#d3c2ff)',font:"'Instrument Serif',Georgia,serif",style:'italic',ls:'.01em',quoteFont:"'Plus Jakarta Sans',sans-serif",quoteStyle:'normal'},alignTop:'left',alignBot:'right',slide:[-32,12],cam:{yaw:-.3,pitch:.02,shiftX:.45,shiftY:.2,camW:7.5,spanY:2.75,spanX:2.45},build:buildLavenderScene},
-  {key:'hydrangea',pill:'Hydrangea',dur:16000,audio:LULLABOY,fallbacks:LULLABOY_FALLBACKS,start:0,end:54,fadeOutEnd:true,kicker:'Chapter 06 · Jangan Gini Terus Ya',title:'Pelan-Pelan, Florine',quote:'Kalau lagi capek, <b>jangan ngilang atau nyalahin diri sendiri</b> terus. Kamu udah ngelewatin banyak hal sejauh ini.',subNote:'Semangat terus ya—satu hari, satu napas, satu langkah kecil yang tetap kamu pilih.',statLabel:'Reminder',statVal:'Jangan Nyerah Sendirian',heroTime:false,theme:{accent:'#78b2ff',glow:'rgba(91,156,255,.24)',surface:'rgba(12,20,32,.72)',border:'rgba(120,178,255,.32)',vignette:'rgba(18,56,108,.26)',barGrad:'linear-gradient(90deg,#3c78d8,#f2a9c8)',font:"'Playfair Display',Georgia,serif",style:'normal',ls:'-.01em',quoteFont:"'Instrument Serif',Georgia,serif",quoteStyle:'italic'},alignTop:'right',alignBot:'left',slide:[32,-12],cam:{yaw:.25,pitch:.07,shiftX:-.46,shiftY:.16,camW:7.3,spanY:2.65,spanX:2.45},build:buildHydrangeaScene},
-  {key:'bouquet',pill:'Bouquet',dur:60000,audio:'late night drive home - Stress Relief (1).mp3',start:69,end:null,fadeOutEnd:false,loopFull:false,kicker:'Chapter 07 · Final Bloom',title:'For You, Florine',quote:'Selamat Tahun Baru, <b>Merry Christmas</b>, &amp; Happy Long Weekend — buket ini diam di sini bwat kamuuw.',subNote:'Florine Cathalina Hosea ·  29 Desember 2006 · Terus tumbuh, terus hangat.',holiday:'',heroTime:false,theme:{accent:'#e8c7a3',glow:'rgba(226,178,84,.26)',surface:'rgba(20,16,14,.74)',border:'rgba(232,199,163,.34)',vignette:'rgba(72,50,28,.24)',barGrad:'linear-gradient(90deg,#e7456d,#e2b254,#78b2ff)',font:"'Fraunces',Georgia,serif",style:'italic',ls:'0em',quoteFont:"'Cormorant Garamond',Georgia,serif",quoteStyle:'italic'},alignTop:'center',alignBot:'center',slide:[0,26],cam:{yaw:0,pitch:.05,shiftX:0,shiftY:.26,camW:7.9,spanY:2.95,spanX:2.75},build:buildBouquetScene}
+  {key:'lily',pill:'Lily',dur:16000,audio:'late night drive home - Stress Relief (1).mp3',start:0,end:69,fadeOutEnd:true,loopFull:false,kicker:'Chapter 01 · Florine',title:'Happy Birthday, Florine',quote:'<b>Florine</b> — berakar dari nuansa mekar &amp; cahaya; semoga langkahmu selalu tumbuh meski jalannya pelan.',subNote:'Lahir di Tasikmalaya, 29 Desember 2006. Setiap tahun yang lewat selalu punya versi terbaiknya.',statLabel:'Arti Nama',statVal:'Mekar, Cahaya & Harapan',heroTime:false,theme:{accent:'#f26a92',glow:'rgba(231,69,109,.24)',surface:'rgba(26,11,17,.78)',border:'rgba(242,106,146,.32)',vignette:'rgba(84,14,38,.26)',barGrad:'linear-gradient(90deg,#d1265a,#f7a8c0)',font:"'Cormorant Garamond',Georgia,serif",style:'italic',ls:'0em',quoteFont:"'Instrument Serif',Georgia,serif",quoteStyle:'italic'},alignTop:'left',alignBot:'right',slide:[-34,0],cam:{yaw:-.26,pitch:.04,shiftX:.42,shiftY:.14,camW:6.4,spanY:2.15,spanX:1.95},build:buildLilyScene},
+  {key:'rose',pill:'Rose',dur:15000,audio:'grentperez - (Only) About Love.mp3',start:186,end:null,fadeOutEnd:true,loopFull:false,kicker:'Chapter 02 · Florine Cathalina Hosea',title:'Kamu Itu Orang nya Gini Pasti',quote:'Kelihatan <b>tenang &amp; jaga jarak</b> di awal, padahal kalau sudah percaya kamu loyal dan peka banget.',subNote:'Saran buat kamu: jangan dipendam sendirian terus ya. Kuat boleh, tapi nggak harus selalu nahan semuanya sendiri.',statLabel:'Vibe Asli',statVal:'Loyal, Tegas & Diam-Diam Peduli',heroTime:false,theme:{accent:'#ff6b7c',glow:'rgba(214,38,66,.26)',surface:'rgba(30,10,14,.78)',border:'rgba(255,107,124,.34)',vignette:'rgba(96,10,24,.28)',barGrad:'linear-gradient(90deg,#9b1128,#ff9aa6)',font:"'Playfair Display',Georgia,serif",style:'italic',ls:'-.01em',quoteFont:"'Plus Jakarta Sans',sans-serif",quoteStyle:'normal'},alignTop:'right',alignBot:'left',slide:[34,0],cam:{yaw:.28,pitch:.06,shiftX:-.44,shiftY:.16,camW:7.3,spanY:2.65,spanX:2.45},build:buildRoseScene},
+  {key:'spider',pill:'Spider Lily',dur:16000,audio:STRAWBERRY,fallbacks:['Strawberry Guy - Mrs Magic (Official Audio).mp3'],start:0.1,end:null,fadeOutEnd:true,loopFull:false,kicker:'Chapter 03 · Fun Fact 2006',title:'Echoes of 2006',quote:'Tahun 2006 penuh momen <b>pop culture, musik, &amp; kreativitas</b>—era YouTube mulai ramai, soundtrack ikonik lahir.',subNote:'Fun fact kecil: lahir di penghujung Desember bikin kamu bawa energi penutup tahun—reflektif, tajam, dan susah dilupain.',statLabel:'Born Era',statVal:'29 Des 2006 · Tasikmalaya',heroTime:false,theme:{accent:'#ff4757',glow:'rgba(255,59,92,.28)',surface:'rgba(22,8,12,.8)',border:'rgba(255,71,87,.34)',vignette:'rgba(110,8,22,.30)',barGrad:'linear-gradient(90deg,#b80d28,#ff944d)',font:"'Bodoni Moda',Georgia,serif",style:'normal',ls:'-.025em',quoteFont:"'Cormorant Garamond',Georgia,serif",quoteStyle:'italic'},alignTop:'left',alignBot:'left',slide:[0,28],cam:{yaw:-.22,pitch:-.04,shiftX:.56,shiftY:.18,camW:7.7,spanY:2.85,spanX:2.65},build:buildSpiderLilyScene},
+  {key:'sunflower',pill:'Sunflower',dur:24000,audio:SUNFLOWER_MP3,fallbacks:['Rex Orange County - Sunflower (Official Audio).mp3'],start:0,end:null,fadeOutEnd:true,loopFull:false,kicker:'Chapter 04 · Zodiac · Capricorn',title:'Capricorn Blueprint',quote:'Sebagai <b>Capricorn</b>, kamu pasti ambisius &amp; realistis—tapi sisi lemahnya suka overthinking pas mikirin masa depan.',subNote:'Saran dari zodiakmu: jangan keras kepala soal istirahat. Turunin standar perfeksionis dikit, hidup nggak harus selalu sprint.',statLabel:'Zodiac Note',statVal:'Capricorn · Earth Sign',heroTime:false,theme:{accent:'#f0b84b',glow:'rgba(226,178,84,.25)',surface:'rgba(25,18,8,.78)',border:'rgba(240,184,75,.34)',vignette:'rgba(92,58,8,.24)',barGrad:'linear-gradient(90deg,#b8690a,#ffe07d)',font:"'Syne',sans-serif",style:'normal',ls:'.03em',quoteFont:"'Fraunces',Georgia,serif",quoteStyle:'italic'},alignTop:'right',alignBot:'right',slide:[0,-28],cam:{yaw:.24,pitch:.05,shiftX:-.48,shiftY:.14,camW:7.5,spanY:2.75,spanX:2.55},build:buildSunflowerScene},
+  {key:'lavender',pill:'Lavender',dur:17000,audio:LULLABOY,fallbacks:LULLABOY_FALLBACKS,start:109,end:null,fadeOutEnd:true,loopFull:false,kicker:'Chapter 05 · Sejak Desember 2024',title:'Waktu Yang Terus Jalan',quote:'Dari awal ketemu di <b>Desember 2024</b> sampai detik ini, waktunya nggak pernah nunggu siapa pun.',subNote:'Angka di bawah ini jalan real-time selamanya selama halaman terbuka.',statLabel:'Elapsed Since Dec 2024',statVal:'LIVE_MEET',heroTime:true,theme:{accent:'#b497ff',glow:'rgba(157,123,255,.24)',surface:'rgba(18,14,30,.78)',border:'rgba(180,151,255,.34)',vignette:'rgba(56,32,108,.28)',barGrad:'linear-gradient(90deg,#5d35b8,#d3c2ff)',font:"'Instrument Serif',Georgia,serif",style:'italic',ls:'.01em',quoteFont:"'Plus Jakarta Sans',sans-serif",quoteStyle:'normal'},alignTop:'left',alignBot:'right',slide:[-32,12],cam:{yaw:-.3,pitch:.02,shiftX:.45,shiftY:.2,camW:7.5,spanY:2.75,spanX:2.45},build:buildLavenderScene},
+  {key:'hydrangea',pill:'Hydrangea',dur:16000,audio:LULLABOY,fallbacks:LULLABOY_FALLBACKS,start:0,end:54,fadeOutEnd:true,loopFull:false,kicker:'Chapter 06 · Jangan Gini Terus Ya',title:'Pelan-Pelan, Florine',quote:'Kalau lagi capek, <b>jangan ngilang atau nyalahin diri sendiri</b> terus. Kamu udah ngelewatin banyak hal sejauh ini.',subNote:'Semangat terus ya—satu hari, satu napas, satu langkah kecil yang tetap kamu pilih.',statLabel:'Reminder',statVal:'Jangan Nyerah Sendirian',heroTime:false,theme:{accent:'#78b2ff',glow:'rgba(91,156,255,.24)',surface:'rgba(12,20,32,.78)',border:'rgba(120,178,255,.34)',vignette:'rgba(18,56,108,.26)',barGrad:'linear-gradient(90deg,#3c78d8,#f2a9c8)',font:"'Playfair Display',Georgia,serif",style:'normal',ls:'-.01em',quoteFont:"'Instrument Serif',Georgia,serif",quoteStyle:'italic'},alignTop:'right',alignBot:'left',slide:[32,-12],cam:{yaw:.25,pitch:.07,shiftX:-.46,shiftY:.16,camW:7.3,spanY:2.65,spanX:2.45},build:buildHydrangeaScene},
+  {key:'bouquet',pill:'Bouquet',dur:60000,audio:'late night drive home - Stress Relief (1).mp3',start:69,end:null,fadeOutEnd:false,loopFull:false,kicker:'Chapter 07 · Final Bloom',title:'For You, Florine',quote:'Selamat Tahun Baru, <b>Merry Christmas</b>, &amp; Happy Long Weekend — buket ini diam di sini buatmu.',subNote:'Florine Cathalina Hosea · Tasikmalaya, 29 Desember 2006 · Terus tumbuh, terus hangat.',holiday:'Selamat Tahun Baru · Merry Christmas · Happy Long Weekend',statLabel:'Finale',statVal:'Stays Right Here',heroTime:false,theme:{accent:'#e8c7a3',glow:'rgba(226,178,84,.26)',surface:'rgba(20,16,14,.8)',border:'rgba(232,199,163,.36)',vignette:'rgba(72,50,28,.24)',barGrad:'linear-gradient(90deg,#e7456d,#e2b254,#78b2ff)',font:"'Fraunces',Georgia,serif",style:'italic',ls:'0em',quoteFont:"'Cormorant Garamond',Georgia,serif",quoteStyle:'italic'},alignTop:'center',alignBot:'center',slide:[0,26],cam:{yaw:0,pitch:.05,shiftX:0,shiftY:.26,camW:7.9,spanY:2.95,spanX:2.75},build:buildBouquetScene}
 ];
 
 const barsEl=document.getElementById('story-bars');
@@ -197,96 +213,87 @@ const B={pts:{b:gl.createBuffer(),n:0},hair:{b:gl.createBuffer(),n:0},fil:{b:gl.
 function upload(slot,arr){gl.bindBuffer(gl.ARRAY_BUFFER,slot.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);slot.n=arr.length/11;}
 function bind(o){gl.bindBuffer(gl.ARRAY_BUFFER,o.b);const S=44;gl.enableVertexAttribArray(loc.aPos);gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,S,0);gl.enableVertexAttribArray(loc.aCol);gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,S,12);gl.enableVertexAttribArray(loc.aVec);gl.vertexAttribPointer(loc.aVec,3,gl.FLOAT,false,S,24);gl.enableVertexAttribArray(loc.aSF);gl.vertexAttribPointer(loc.aSF,2,gl.FLOAT,false,S,36);}
 
-let deckA=null,deckB=null,activeDeck=null,outTimer=null,timeGuard=null,audioToken=0,fadeRafId=null;
-function ensureDecks(){if(!deckA){deckA=new Audio();deckA.preload='auto';deckA.loop=false;}if(!deckB){deckB=new Audio();deckB.preload='auto';deckB.loop=false;}if(!activeDeck)activeDeck=deckA;}
-function stopDeck(el){if(!el)return;el.oncanplay=null;el.oncanplaythrough=null;el.onloadedmetadata=null;el.onerror=null;el.onseeked=null;try{el.pause();el.volume=0;}catch(_){}}
-function stopAllAudio(){audioToken++;clearTimeout(outTimer);clearInterval(timeGuard);if(fadeRafId){cancelAnimationFrame(fadeRafId);fadeRafId=null;}stopDeck(deckA);stopDeck(deckB);}
-function animateVolume(el,fromVol,toVol,ms,token,done){if(fadeRafId)cancelAnimationFrame(fadeRafId);const s=performance.now(),f=clamp(fromVol),t=clamp(toVol);if(ms<=0){el.volume=t;if(done)done();return;}const tick=now=>{if(token!==audioToken)return;const p=clamp((now-s)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;el.volume=f+(t-f)*e;if(p<1)fadeRafId=requestAnimationFrame(tick);else{fadeRafId=null;if(done)done();}};fadeRafId=requestAnimationFrame(tick);}
-function playChapterAudio(ch,fadePrevMs=220){
-  const candidates=[ch?.audio,...(ch?.fallbacks||[])].filter(Boolean);
-  if(!candidates.length)return;
-  ensureDecks();
-  const token=++audioToken;
+let audioEl=null,outTimer=null,timeGuard=null,audioToken=0;
+function ensureAudio(){if(!audioEl){audioEl=new Audio();audioEl.preload='metadata';audioEl.loop=false;}}
+function stopAudio(){
+  audioToken++;
   clearTimeout(outTimer);
   clearInterval(timeGuard);
-  if(fadeRafId){cancelAnimationFrame(fadeRafId);fadeRafId=null;}
-  const prev=activeDeck;
-  const next=activeDeck===deckA?deckB:deckA;
-  activeDeck=next;
-  const other=next===deckA?deckB:deckA;
-  if(other&&other!==prev)stopDeck(other);
+  if(!audioEl)return;
+  audioEl.onloadedmetadata=null;
+  audioEl.onerror=null;
+  try{audioEl.pause();audioEl.volume=0;}catch(_){}
+}
+function playChapterAudio(ch){
+  const candidates=[ch?.audio,...(ch?.fallbacks||[])].filter(Boolean);
+  if(!candidates.length)return;
+  stopAudio();
+  ensureAudio();
+  const token=audioToken;
+  const startSec=Number(ch.start||0);
+  const endSec=ch.end?Number(ch.end):null;
+  const durMs=Number(ch.dur||0);
+  let cIdx=0;
 
-  const startSec=ch.start||0,endSec=ch.end||null,durMs=ch.dur||0;
-  let cIdx=0,started=false;
+  const trySrc=()=>{
+    if(token!==audioToken)return;
+    const raw=candidates[cIdx];
+    const enc=encodeURI(raw);
+    let triggered=false;
 
-  const startPlayNext=()=>{
-    if(token!==audioToken||activeDeck!==next)return;
-    const runPlay=()=>{
-      if(token!==audioToken||activeDeck!==next)return;
-      next.volume=AUDIO_START_VOL;
-      next.play().then(()=>{
-        if(token!==audioToken||activeDeck!==next){stopDeck(next);return;}
-        if(ch.fadeOutEnd!==false&&durMs>AUDIO_OUT_MS+400){
-          outTimer=setTimeout(()=>{if(token===audioToken&&activeDeck===next)animateVolume(next,next.volume,.05,AUDIO_OUT_MS,token);},durMs-AUDIO_OUT_MS);
-        }
-        timeGuard=setInterval(()=>{
-          if(token!==audioToken||activeDeck!==next){clearInterval(timeGuard);return;}
-          if(endSec&&endSec>startSec&&next.currentTime>=endSec){
-            next.currentTime=startSec;
-          }else if(next.ended&&ch.loopFull!==false){
-            next.currentTime=startSec;
-            next.play().catch(()=>{});
+    const startAtPos=()=>{
+      if(triggered||token!==audioToken)return;
+      triggered=true;
+      const maxDur=Number.isFinite(audioEl.duration)&&audioEl.duration>0?Math.max(0,audioEl.duration-.4):null;
+      const target=startSec>0?(maxDur!==null?Math.min(startSec,maxDur):startSec):0;
+      const doPlay=()=>{
+        if(token!==audioToken)return;
+        audioEl.volume=AUDIO_VOL;
+        audioEl.play().then(()=>{
+          if(token!==audioToken){stopAudio();return;}
+          if(ch.fadeOutEnd!==false&&durMs>AUDIO_OUT_MS+500){
+            outTimer=setTimeout(()=>{
+              if(token===audioToken&&audioEl)audioEl.volume=0.12;
+            },durMs-AUDIO_OUT_MS);
           }
-        },350);
-      }).catch(()=>{});
-    };
-    const applySeekAndPlay=()=>{
-      if(started||token!==audioToken||activeDeck!==next)return;
-      started=true;
-      if(startSec>0&&Number.isFinite(next.duration)&&next.duration>0){
-        const target=Math.min(startSec,Math.max(0,next.duration-.5));
-        if(Math.abs(next.currentTime-target)>.35){
-          const onSeeked=()=>{next.removeEventListener('seeked',onSeeked);runPlay();};
-          next.addEventListener('seeked',onSeeked,{once:true});
-          try{next.currentTime=target;}catch(_){runPlay();}
-          return;
-        }
+          timeGuard=setInterval(()=>{
+            if(token!==audioToken)return clearInterval(timeGuard);
+            if(endSec&&endSec>startSec&&audioEl.currentTime>=endSec){
+              try{audioEl.currentTime=startSec;}catch(_){}
+            }
+          },300);
+        }).catch(()=>{});
+      };
+
+      if(target>0){
+        const onSeeked=()=>{audioEl.removeEventListener('seeked',onSeeked);doPlay();};
+        audioEl.addEventListener('seeked',onSeeked,{once:true});
+        try{audioEl.currentTime=target;}catch(_){doPlay();}
+        setTimeout(()=>{audioEl.removeEventListener('seeked',onSeeked);doPlay();},450);
+      }else{
+        try{audioEl.currentTime=0;}catch(_){}
+        doPlay();
       }
-      runPlay();
     };
-    if(next.readyState>=3){applySeekAndPlay();}
-    else{
-      const onReady=()=>{next.removeEventListener('canplaythrough',onReady);next.removeEventListener('canplay',onReady);applySeekAndPlay();};
-      next.addEventListener('canplaythrough',onReady,{once:true});
-      next.addEventListener('canplay',onReady,{once:true});
+
+    audioEl.onerror=()=>{
+      if(token!==audioToken)return;
+      cIdx++;
+      if(cIdx<candidates.length)trySrc();
+    };
+    audioEl.onloadedmetadata=startAtPos;
+
+    if(audioEl.getAttribute('data-src')!==enc){
+      audioEl.setAttribute('data-src',enc);
+      audioEl.src=enc;
+      audioEl.load();
+    }else if(audioEl.readyState>=1){
+      startAtPos();
+    }else{
+      audioEl.load();
     }
   };
-
-  const finishPrevThenStart=()=>{
-    if(prev&&prev!==next)stopDeck(prev);
-    let cIdx=0;
-    const trySrc=()=>{
-      if(token!==audioToken||activeDeck!==next)return;
-      const raw=candidates[cIdx],enc=encodeURI(raw);
-      started=false;
-      next.onerror=()=>{if(token!==audioToken||activeDeck!==next)return;cIdx++;if(cIdx<candidates.length)trySrc();};
-      if(next.getAttribute('data-src')!==enc){
-        stopDeck(next);
-        next.preload='auto';
-        next.setAttribute('data-src',enc);
-        next.src=enc;
-        next.load();
-      }
-      startPlayNext();
-    };
-    trySrc();
-  };
-
-  if(prev&&prev!==next&&!prev.paused&&fadePrevMs>0){
-    animateVolume(prev,prev.volume,0,fadePrevMs,token,finishPrevThenStart);
-  }else{
-    finishPrevThenStart();
-  }
+  trySrc();
 }
 
 let curIdx=0,pendingIdx=null,autoTimer=null,hasStarted=false;
@@ -297,13 +304,13 @@ function applyCopy(ch){clearInterval(meetTimer);applyTheme(ch.theme);kickerEl.te
 function syncStoryBars(idx){segEls.forEach((el,i)=>{el.classList.remove('done','now');if(i<idx)el.classList.add('done');else if(i===idx){void el.offsetWidth;el.classList.add('now');}});document.querySelectorAll('#chapter-rail .rail-item').forEach((p,i)=>p.classList.toggle('active',i===idx));metaIndexEl.textContent=`${String(idx+1).padStart(2,'0')} / ${String(CHAPTERS.length).padStart(2,'0')}`;metaNameEl.textContent=CHAPTERS[idx].pill;}
 function scheduleAuto(){clearTimeout(autoTimer);if(!hasStarted||curIdx>=CHAPTERS.length-1)return;autoTimer=setTimeout(()=>goToChapter(curIdx+1,1),CHAPTERS[curIdx].dur);}
 function loadGeometry(idx){curIdx=idx;const ch=CHAPTERS[idx];seedRng(20261229+idx*97);clearBuffers();ch.build();upload(B.pts,PTS);upload(B.hair,HAIR);upload(B.fil,FIL);upload(B.conn,CONN);syncStoryBars(idx);applyCopy(ch);scheduleAuto();}
-function goToChapter(idx,dir=1){if(idx===curIdx&&pendingIdx===null)return;document.body.classList.remove('letter-mode');bloom.dir=dir;pendingIdx=idx;topCard.classList.remove('on');botCard.classList.remove('on');bloom.phase='closing';if(hasStarted){stopAllAudio();playChapterAudio(CHAPTERS[idx],0);}}
+function goToChapter(idx,dir=1){if(idx===curIdx&&pendingIdx===null)return;document.body.classList.remove('letter-mode');bloom.dir=dir;pendingIdx=idx;topCard.classList.remove('on');botCard.classList.remove('on');bloom.phase='closing';if(hasStarted)playChapterAudio(CHAPTERS[idx]);}
 
 const introEl=document.getElementById('intro'),introReplyEl=document.getElementById('introReply'),choiceRowEl=document.getElementById('choiceRow'),continueRowEl=document.getElementById('continueRow'),btnWaEl=document.getElementById('btnWa');
 function showIntroReply(text,showWa=false){choiceRowEl.style.display='none';introReplyEl.textContent=text;introReplyEl.style.display='block';btnWaEl.style.display=showWa?'inline-flex':'none';requestAnimationFrame(()=>requestAnimationFrame(()=>introReplyEl.classList.add('show')));continueRowEl.style.display='flex';}
-function enterWrapped(){if(hasStarted)return;hasStarted=true;introEl.classList.add('go');document.body.classList.add('active');bloom.phase='opening';bloom.progress=0;loadGeometry(0);if(!activeDeck||activeDeck.paused)playChapterAudio(CHAPTERS[0],0);requestAnimationFrame(loop);}
-document.getElementById('btnGood').addEventListener('click',()=>{playChapterAudio(CHAPTERS[0],0);showIntroReply('Bagus lah kalau gitu, sini kita sama-sama lihat pesannya.',false);});
-document.getElementById('btnBad').addEventListener('click',()=>{playChapterAudio(CHAPTERS[0],0);showIntroReply('Yahh kenapa? Kalau gitu sini cerita aja dulu ke aku, atau kita buka Wrapped-nya pelan-pelan.',true);});
+function enterWrapped(){if(hasStarted)return;hasStarted=true;introEl.classList.add('go');document.body.classList.add('active');bloom.phase='opening';bloom.progress=0;loadGeometry(0);if(!audioEl||audioEl.paused)playChapterAudio(CHAPTERS[0]);requestAnimationFrame(loop);}
+document.getElementById('btnGood').addEventListener('click',()=>{playChapterAudio(CHAPTERS[0]);showIntroReply('Bagus lah kalau gitu, sini kita sama-sama lihat pesannya.',false);});
+document.getElementById('btnBad').addEventListener('click',()=>{playChapterAudio(CHAPTERS[0]);showIntroReply('Yahh kenapa? Kalau gitu sini cerita aja dulu ke aku, atau kita buka Wrapped-nya pelan-pelan.',true);});
 document.getElementById('btnContinue').addEventListener('click',enterWrapped);
 document.getElementById('btnCloseLetter').addEventListener('click',()=>document.body.classList.remove('letter-mode'));
 document.getElementById('reopen-letter').addEventListener('click',()=>document.body.classList.add('letter-mode'));
